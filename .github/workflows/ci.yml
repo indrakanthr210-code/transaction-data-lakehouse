@@ -13,3 +13,5 @@ jobs:
           python src/generate_data.py
           python src/pipeline.py
           python src/pipeline.py
+
+      - run: python dataops/gate.py
