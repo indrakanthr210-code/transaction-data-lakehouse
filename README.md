@@ -30,3 +30,8 @@ The initial GitHub Actions run passed the unit suite and two consecutive pipelin
 
 ## Limitations and next steps
 Single-process local prototype, full mart refresh, no cloud deployment or performance benchmark. Equal-timestamp conflicting records require an explicit conflict policy before production use. Cloud migration design: [AWS and Snowflake](docs/cloud-design.md).
+
+## Additional labs
+- [DataOps quality gate](dataops/README.md): local release validation with automated tests.
+- [Streaming integration](streaming/README.md): Kafka/NiFi design only.
+- [Glue reference job](cloud/glue/validate.py) and [Snowflake reference SQL](cloud/snowflake/merge.sql): not cloud-tested.
