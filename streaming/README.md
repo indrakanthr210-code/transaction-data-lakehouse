@@ -1,0 +1,2 @@
+# Streaming integration design
+Proposed Kafka and NiFi lab; not deployed. Producer sends synthetic transaction events keyed by transaction ID. NiFi consumes JSON, validates schema, routes invalid events to a dead-letter topic and writes valid events to a durable sink. Commit offsets only after durable writes; sink deduplicates by event ID. Test replay, out-of-order updates, malformed messages and broker interruption. No claim of exactly-once delivery.
