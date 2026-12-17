@@ -14,3 +14,19 @@ python -m unittest discover -s tests -v
 ```
 
 Design goals: file-level idempotency, timestamp-aware updates, integer cents, rejected-record tracking, source-to-target reconciliation. Local prototype is not a warehouse-scale benchmark.
+
+## Continuous integration
+[![Python ETL checks](https://github.com/indrakanthr210-code/transaction-data-lakehouse/actions/workflows/ci.yml/badge.svg)](https://github.com/indrakanthr210-code/transaction-data-lakehouse/actions/workflows/ci.yml)
+
+The initial GitHub Actions run passed the unit suite and two consecutive pipeline executions. [Run evidence](https://github.com/indrakanthr210-code/transaction-data-lakehouse/actions/runs/50123962787).
+
+## Engineering decisions
+- SHA-256 file fingerprints prevent repeat ingestion of identical files.
+- Raw records retain file and row lineage; rejected records retain validation reasons.
+- Staging uses transaction IDs and newest-update timestamps to resolve duplicates.
+- Integer cents avoid floating-point settlement arithmetic.
+- SQLite transactions protect ingestion and mart refresh from partial commits.
+- Reconciliation checks raw versus accepted/rejected counts and settled staging versus mart totals.
+
+## Limitations and next steps
+Single-process local prototype, full mart refresh, no cloud deployment or performance benchmark. Equal-timestamp conflicting records require an explicit conflict policy before production use. Cloud migration design: [AWS and Snowflake](docs/cloud-design.md).
