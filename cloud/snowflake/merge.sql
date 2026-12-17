@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS transaction_fact (
  amount_cents NUMBER(18,0), event_at TIMESTAMP_TZ, updated_at TIMESTAMP_TZ, status VARCHAR
 );
 CREATE TABLE IF NOT EXISTS transaction_landing LIKE transaction_fact;
--- Exclude conflicting latest versions; identical duplicates collapse.
+-- Conservatively exclude all tied latest versions, including identical duplicates.
 MERGE INTO transaction_fact t USING (
  SELECT DISTINCT transaction_id, account_id, category, amount_cents, event_at, updated_at, status
  FROM transaction_landing
